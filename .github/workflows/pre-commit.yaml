@@ -21,7 +21,10 @@ jobs:
 
   conventional-commits:
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request'
+    # Dependabot's commit bodies quote release notes, with lines longer than
+    # the lint's 100 characters. Keyed on who opened the pull request, not on
+    # who pushed last, so that "Update branch" on its PR skips the lint too.
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
     steps:
       - uses: actions/checkout@v7
         with:
