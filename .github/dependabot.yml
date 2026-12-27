@@ -25,6 +25,12 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Dependabot's proxy refuses gitlab.ethz.ch ("egress not allowlisted"), so
+    # looking up the commit-lint hook failed every pre-commit job. `allow`
+    # filters hooks out before they are looked up; `ignore` would not, as it
+    # still fetches the versions in order to ignore them.
+    allow:
+      - dependency-name: "https://github.com/*"
     commit-message:
       prefix: "chore"
       include: "scope"
