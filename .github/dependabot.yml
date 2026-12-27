@@ -1,0 +1,44 @@
+version: 2
+updates:
+  # "uv" updates uv.lock together with pyproject.toml; "pip" would leave the
+  # lock behind. The default strategy keeps the open ranges that consumers
+  # resolve against (mcp[cli]>=2.0.0, httpx2, pywebview) and moves the lock and
+  # exact pins such as ruff's, which ruff-action reads for CI's version.
+  - package-ecosystem: "uv"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # "chore(deps): bump ..." (or "chore(deps-dev)"), which the commit lint
+    # accepts. Without a prefix Dependabot guesses the style from history.
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      # One weekly PR for minor and patch updates; a major gets its own.
+      python-minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  # The `rev:` of each hook in .pre-commit-config.yaml. The local pyright hook
+  # pins its version in additional_dependencies, which this does not read.
+  - package-ecosystem: "pre-commit"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      pre-commit-hooks:
+        patterns: ["*"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      github-actions:
+        patterns: ["*"]
