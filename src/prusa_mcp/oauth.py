@@ -260,7 +260,9 @@ def login_interactive() -> dict[str, Any]:  # noqa: C901
         width=520,
         height=760,
     )
-    webview.start(watcher, window)
+    # A tuple, as pywebview's signature types `args`; a bare value is wrapped
+    # into one at runtime, so the call is the same either way.
+    webview.start(watcher, (window,))
 
     if captured["error"]:
         raise RuntimeError(captured["error"])
