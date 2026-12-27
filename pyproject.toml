@@ -33,7 +33,7 @@ dev = [
   # to "latest" when it finds no specifier. An unpinned ruff meant CI silently
   # drifted ahead of local installs and disagreed about which noqa directives
   # are still needed.
-  "ruff==0.16.1",
+  "ruff==0.17.8",
   "pre-commit",
   "pytest",
   "pytest-asyncio",
